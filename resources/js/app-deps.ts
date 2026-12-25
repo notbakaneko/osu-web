@@ -12,7 +12,7 @@ import 'jquery-ujs';
 
 import Lang from 'lang.js';
 import { configure as mobxConfigure } from 'mobx';
-import * as moment from 'moment';
+import moment from 'moment';
 import { resetLang } from 'utils/lang';
 import { popup } from 'utils/popup';
 import { reloadPage } from 'utils/turbolinks';
@@ -27,7 +27,7 @@ interface SharedStyles {
 
 // partial qtip2 typings
 interface QTip2 {
-  (...args: unknown[]): any;
+  (...args: unknown[]): unknown;
   (method: 'api'): QTip2Api | undefined;
 }
 
@@ -58,7 +58,7 @@ declare global {
     jQuery: JQueryStatic;
     Lang: Lang;
     LangMessages: unknown;
-    moment: any;
+    moment: typeof moment;
     popup: typeof popup;
     reloadPage: typeof reloadPage;
   }
